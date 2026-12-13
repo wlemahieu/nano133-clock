@@ -1,0 +1,23 @@
+{
+  "name": "nano133-clock",
+  "version": "0.1.0",
+  "private": true,
+  "description": "One Cloudflare Worker that holds one cron trigger and starts the timed job of every game of the account, through service bindings.",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "test": "vitest run",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "check": "npm run typecheck && npm test && wrangler deploy --dry-run --outdir dist",
+    "deploy": "npm run check && wrangler deploy"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "5.20261006.1",
+    "typescript": "5.9.3",
+    "vitest": "5.0.3",
+    "wrangler": "4.149.0"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

@@ -1,0 +1,29 @@
+// The clock's Cloudflare setup. Docs: https://developers.cloudflare.com/workers/wrangler/configuration/
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "nano133-clock",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-10-01",
+
+  // No address on the internet: no workers.dev name, no preview address, no route. The cron trigger needs none.
+  // ("Run now" in src/index.ts needs `"workers_dev": true` and the secret RUN_KEY; both are off here.)
+  "workers_dev": false,
+  "preview_urls": false,
+
+  // One log line for each game and each run (Workers Logs).
+  "observability": { "enabled": true },
+
+  // One line for each game. The binding's name is GAME_<NAME>; the service is the game's Worker name; the entry is
+  // the class that the game exports (README.md, "In each game"). A deploy fails if a named Worker does not exist or
+  // has no `Clock` entry, so add a game here only after that game is deployed with its entry.
+  "services": [
+    { "binding": "GAME_ANANOS", "service": "ananos", "entrypoint": "Clock" },
+    { "binding": "GAME_COINBEES", "service": "coinbees", "entrypoint": "Clock" },
+    { "binding": "GAME_DONT_TIP_THE_RAFT", "service": "dont-tip-the-raft", "entrypoint": "Clock" },
+    { "binding": "GAME_ECHO_ISLAND", "service": "echo-island", "entrypoint": "Clock" },
+    { "binding": "GAME_SUNK_COST", "service": "sunk-cost", "entrypoint": "Clock" }
+  ],
+
+  // The account's one cron trigger. Empty until the first games answer a run by hand (README.md, "Move a game").
+  "triggers": { "crons": [] }
+}
