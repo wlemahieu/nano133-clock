@@ -7,7 +7,7 @@ and the Workers Free plan gives one account **5** of them. Your sixth game gets 
 This is one small Worker, the **clock**. It holds one cron trigger and starts the timed job of every game of the
 account. Each game keeps its own code, its own database and its own limits. A new game costs one line here.
 
-It runs five games of [nano133](https://nano133.com) on the Free plan since December 2026.
+It runs six games of [nano133](https://nano133.com) on the Free plan since December 2026.
 
 - [Is this for you?](#is-this-for-you)
 - [How it works](#how-it-works)

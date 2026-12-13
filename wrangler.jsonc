@@ -21,6 +21,7 @@
     { "binding": "GAME_COINBEES", "service": "coinbees", "entrypoint": "Clock" },
     { "binding": "GAME_DONT_TIP_THE_RAFT", "service": "dont-tip-the-raft", "entrypoint": "Clock" },
     { "binding": "GAME_ECHO_ISLAND", "service": "echo-island", "entrypoint": "Clock" },
+    { "binding": "GAME_NANOPUZZLES", "service": "nanopuzzles", "entrypoint": "Clock" },
     { "binding": "GAME_SUNK_COST", "service": "sunk-cost", "entrypoint": "Clock" }
   ],
 
