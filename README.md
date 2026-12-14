@@ -9,6 +9,11 @@ account. Each game keeps its own code, its own database and its own limits. A ne
 
 It runs six games of [nano133](https://nano133.com) on the Free plan since December 2026.
 
+**The clock's code is in the nano133 kit**: the path `@nano133/nanoterra/clock` of the npm package
+[@nano133/nanoterra](https://www.npmjs.com/package/@nano133/nanoterra) (since 0.22.0; it was made from this repository).
+So this repository is small: `src/index.ts` is 2 lines of code, and `wrangler.jsonc` names our games. Use it as a
+template for a clock of your own. The package's README has the same steps in its part "The clock", with every option.
+
 - [Is this for you?](#is-this-for-you)
 - [How it works](#how-it-works)
 - [What we measured first](#what-we-measured-first)
@@ -118,11 +123,22 @@ Deploy the game. The entry does nothing until a clock calls it.
 
 ### The clock
 
-```sh
-git clone <this repository> && cd nano133-clock
-npm install
-npm run check        # the types, 15 tests, and a dry run of the deploy
+The whole Worker is `src/index.ts`:
+
+```ts
+import { createClock } from "@nano133/nanoterra/clock";
+
+export default createClock();
 ```
+
+```sh
+git clone https://github.com/wlemahieu/nano133-clock.git && cd nano133-clock
+npm install
+npm run check        # the types, 5 tests of the settings file, and a dry run of the deploy
+```
+
+The 5 tests read `wrangler.jsonc`: each game is named `GAME_<NAME>` with the entry `Clock`, the clock finds each one,
+there is one trigger and no address, and "Run now" is off. The clock's own rules have 19 tests in the kit.
 
 In `wrangler.jsonc`, write one line for each game. The binding's name starts with `GAME_`; that is how the clock
 finds its games. The service is the game's Worker name:

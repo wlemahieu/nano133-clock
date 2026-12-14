@@ -19,5 +19,8 @@
   },
   "engines": {
     "node": ">=20"
+  },
+  "dependencies": {
+    "@nano133/nanoterra": "0.22.0"
   }
 }
