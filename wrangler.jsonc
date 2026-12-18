@@ -25,8 +25,8 @@
     { "binding": "GAME_SUNK_COST", "service": "sunk-cost", "entrypoint": "Clock" }
   ],
 
-  // The account's one cron trigger for timed work (Ananos gave it up on 2026-12-13). Minutes 5, 15, 25 ... while
-  // Coin Bees, Echo Island and Sunk Cost still run from their own trigger at minutes 0, 10, 20 ...: a late payment
-  // is then found in 5 minutes. When their triggers are off: "*/10 * * * *" (README.md, "Move a game").
-  "triggers": { "crons": ["5-59/10 * * * *"] }
+  // The account's one cron trigger for timed work (Ananos gave it up on 2026-12-13). Every 10 minutes: since
+  // 2026-12-18 no bound game has a trigger of its own (Coin Bees, Echo Island and Sunk Cost ran from both, at minutes
+  // 0, 10, 20 ... and the clock at 5, 15, 25 ..., from 2026-12-13 to 2026-12-18; README.md, "Move a game").
+  "triggers": { "crons": ["*/10 * * * *"] }
 }
